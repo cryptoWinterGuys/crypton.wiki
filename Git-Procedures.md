@@ -57,14 +57,13 @@ git checkout -b my-branch-name
 - Verify that there are no errant changes to files that should not be modified. 
 - Verify all changes are meaningful (and that you are not just committing changes deleting or adding white space, for example).
 
-Next, we will verify pending changes in preparation to push the code up to git / github.
-
 ## Verify Changes
 
+Next, we will verify pending changes in preparation to push the code up to git / github.
 
+1. ### View Pending Changes
 
 ``` bash
-# View Pending Changes
 git status
 ```
 Add all current changes, i.e. stage untracked files and changes
