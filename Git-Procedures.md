@@ -71,29 +71,35 @@ Add all current changes, i.e. stage untracked files and changes
 ``` bash
 # Add current changes
 git add -A
+
+# or
+git add .
 ```
 
-Commit changes with message
+Commit changes with message -- do not forget the commit message or the terminal will hang 
 
 ``` bash
 # Commit changes
 git commit -m 'meaningful messages of what you did'
 ```
 
-Switch (or checkout) to main branch
+Switch (or checkout) to main branch.  This is an extra step to try and keep things in an easier place to roll back from.
 
 ```bash
-# switch to main (this is an extra step to try and keep things in an easier place to roll back from )
+# switch to main 
 git checkout main
 ```
-Get the last master code down to your machine
+
+Pull the last master code down to your local main.
 
 ```bash
-# this will `fetch` and `merge` your master with the remote paster
+# this will `fetch` and `merge` your local main with the remote main
 git pull origin main
 ```
 
-You should not have any messages that indicated a merge at this point. If so, speak with an instructor until you know how to handle these situations. Next we switch back to our branch
+There should not be any messages that indicate a merge up to this point. 
+
+> If there is, pause here and speak with an instructor until you know how to handle these situations. Next we switch back to our branch
 
 ```bash
 git checkout MY-BRANCH-NAME
@@ -101,7 +107,7 @@ git checkout MY-BRANCH-NAME
 ## Time to Merge  
 
 ```bash
-# merge the local main branch into my own
+# merge the local main into your local branch
 git merge main
 ```
 
@@ -110,33 +116,33 @@ At this point you may find yourself in a merge situation.
 A place where you have to manually look at the code files and determine why Git could determine which changes to adopt. 
 
 ---
-## Time to Earn the Big Bucks :red_circle:
 
-If you find yourself in a merge situation you have to be very careful to resolve all changes before moving forwad. 
+## To Merge Or Not To Merge...
 
-Moving forward without resolving all the conflicts in every file will leave your code files in corrupted format. 
+If you find yourself in a merge situation, you have to be very careful to resolve all changes before moving forward. 
 
-- YOU MUST CONTINUE TO WORK THROUGH THIS WITHE A BUDDY     👤👤
+Moving forward without resolving all the conflicts in every file will leave your code files in corrupted format or may cause undesired deletions. 
+
+> Work through this with your code review buddy 👤👤
+
 - You and your buddy must inspect all conflicts and decide what code to adopt. 
 - Make note of these decisions.
-- Using your UI tools reslove any conflicts in all files.
--  Run/Test/Verify Your Code
+- Use your UI tools to resolve any conflicts in all files.
+- Run, test, and verify your code
 
-**You are not done "merging" until your git bash command line is free of the "(xxxxxx | merging)".** 
+**You are not done "merging" until your git bash command line is free of the "(xxxxxx | merging)" messages.** 
 
-If you were prompted to merge you have to run the commands of `add` and `commit` to complete the merge process. 
+If you were prompted to merge, make sure you run the `git add` and `git commit` commands first to complete the merge process. 
 
 -------------
 
 What happens next is determined by if you had to merge. 
 
-In any instance though, you need to run all your development servers to make sure they at least spin up.
+1. If you did NOT have to merge you can just run through the code again as a sanity check and then move on to the next steps.
 
-If you did NOT have to merge you can just run through the code again as a sanity pass and move on the next steps.
+**2. If you did have to merge**, you have to treat this code base like it was brand new and give it a thorough walk through by code review and demo and run the code.
 
-**If you did have to merge**, you have to treat this code base like it was brand new and give it a thorough walk through by code review and demo and run the code you expect to be working.
-
-# Merge with Care​ 
+## Merge with Care​ 
 
 Every time you go through a merge you have to take great care in testing your code. 
 
@@ -165,4 +171,4 @@ git push origin HEAD
 
 ## Pull Request
 
-It is now time to submit a pull request or PR
+It is now time to submit a pull request or PR on github.
